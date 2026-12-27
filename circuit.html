@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzAwNmE4MCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMyIvPjxyZWN0IHg9IjEzLjUiIHk9IjEzLjUiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHJ4PSIxIiBmaWxsPSIjNzVlN2ViIiBzdHJva2U9Im5vbmUiLz48cGF0aCBkPSJNMTMgNnY0bTYtNHY0bS02IDEydjRtNi00djRNNiAxM2g0bS00IDZoNG0xMi02aDRtLTQgNmg0Ii8+PC9nPjwvc3ZnPgo="><meta name="viewport" content="width=device-width,initial-scale=1"><title>논리 회로 놀이터 | 우리의 AI</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('our-ai-theme')||(localStorage.getItem('algorithm-lab-theme')==='dark'?'dark':matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme='light'}</script>
+<style>/* 논리 회로 놀이터 — 공통 색은 theme.css(--oa-*), 회로판 모양 색은 --bd-* */
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--oa-font);background:var(--oa-bg);color:var(--oa-ink)}
+a{color:var(--oa-primary)}
+.skip{position:absolute;left:-999px;top:0;background:var(--oa-panel);padding:8px;z-index:99}.skip:focus{left:8px}
+button,input,select{font:inherit}
+button{border:1px solid var(--oa-line);background:var(--oa-panel);color:var(--oa-ink);border-radius:9px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--oa-primary)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--oa-focus);outline-offset:2px}
+.c-head{background:var(--oa-panel);border-bottom:1px solid var(--oa-line)}
+.c-head-row{max-width:1500px;margin:0 auto;padding:0 18px;min-height:64px;display:flex;align-items:center;gap:22px}
+.wordmark{display:inline-flex;gap:10px;align-items:center;font-weight:800;color:var(--oa-ink);font-size:20px;text-decoration:none;white-space:nowrap}
+.c-logo{display:inline-grid;place-items:center;width:30px;height:26px;border-radius:7px;background:var(--oa-primary);color:var(--oa-panel);font-size:13px}
+#circuit-menu{display:flex;gap:16px;flex-wrap:wrap}
+#circuit-menu a{color:var(--oa-soft);text-decoration:none;font-size:15px}
+#circuit-menu a[aria-current=page]{color:var(--oa-primary);font-weight:800}
+.new-badge{display:inline-block;background:var(--oa-rose);color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+html[data-theme=dark] .new-badge{color:#10283c}
+.theme-btn{margin-left:auto;white-space:nowrap}
+.c-menu-btn{display:none}
+main{max-width:1500px;margin:0 auto;padding:14px 18px 30px}
+.c-intro h1{margin:6px 0 4px;font-size:26px}
+.c-intro p{margin:0 0 12px;color:var(--oa-soft);font-size:14px;line-height:1.6}
+.app{display:grid;grid-template-columns:160px minmax(0,1fr) 400px;gap:12px;height:880px}
+.app.full{position:fixed;inset:0;z-index:50;height:100vh;padding:12px;background:var(--oa-bg)}
+.side{background:var(--oa-panel);border:1px solid var(--oa-line);border-radius:14px;padding:12px;overflow:auto;min-height:0}
+.side h2{margin:12px 0 8px;font-size:13px;color:var(--oa-soft)}.side h2:first-child{margin-top:2px}
+.side h3{margin:14px 0 6px;font-size:14px}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pal button{padding:8px 2px;font-weight:700;white-space:nowrap;font-size:14px}
+.pal button.io{background:var(--oa-primary-wash)}
+.ex button,.mine button.load{display:block;width:100%;text-align:left;margin-bottom:6px;font-size:13px}
+.mine .row{display:flex;gap:4px;margin-bottom:6px}.mine .row button{font-size:12px;padding:4px 6px}.mine .row button.load{flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mine .acts{display:grid;gap:6px;margin-top:8px}.mine .acts button{font-size:13px}
+.wide{display:block;width:100%;margin-top:8px}
+.mine input{width:100%;padding:6px;border:1px solid var(--oa-line);border-radius:8px;background:var(--oa-bg);color:var(--oa-ink)}
+.mid{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.tool{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--oa-panel);border:1px solid var(--oa-line);border-radius:14px;padding:8px 10px}
+.skins{display:flex;gap:4px;flex-wrap:wrap}
+.skins button{padding:5px 9px;font-size:13px}
+.skins button[aria-pressed=true]{background:var(--oa-primary);color:var(--oa-panel);border-color:var(--oa-primary)}
+.tool .sp{flex:1}
+.lbl{font-size:13px;color:var(--oa-soft);font-weight:700}
+.warn{background:#fff1d6;color:#6b4200;border:1px solid #e3b45a;border-radius:10px;padding:8px 12px;font-size:14px}
+html[data-theme=dark] .warn{background:#3a2c10;color:#ffe2a8;border-color:#80642a}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button[aria-selected=true]{background:var(--oa-primary);color:var(--oa-panel);border-color:var(--oa-primary)}
+.hint{font-size:12px;color:var(--oa-soft);line-height:1.5;margin:4px 0 8px}
+.tablewrap{max-height:430px;overflow:auto;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:20px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--oa-line);padding:9px 6px;text-align:center}
+th{background:var(--oa-raised);position:sticky;top:0}
+td.one{background:#ffe28a66;font-weight:800}
+html[data-theme=dark] td.one{background:#ffd23f33}
+tr.now td{outline:2px solid var(--oa-primary);outline-offset:-2px}
+.expr{font-family:Consolas,'D2Coding',monospace;background:var(--oa-raised);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:16px;word-break:break-all}
+.switches{display:flex;flex-wrap:wrap;gap:6px}
+.switches button{min-width:62px;font-weight:800}
+.switches button[aria-pressed=true]{background:#f2a900;color:#122b42;border-color:#c98b00}
+.explain{font-size:15px;line-height:1.6;background:var(--oa-primary-wash);border-radius:10px;padding:10px;margin-top:12px}
+.nn label{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}.nn input{flex:1}
+.nn .go{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.share-box{margin-top:6px;font-size:12px}.share-box input{font-size:12px}
+.c-foot{max-width:1500px;margin:0 auto;padding:10px 18px 30px;display:flex;gap:16px;font-size:14px}
+
+/* ── 회로판 모양 6가지 ── */
+#board{flex:1;width:100%;min-height:0;border-radius:14px;border:1px solid var(--oa-line);touch-action:none;user-select:none;
+ background-color:var(--bd-bg);background-image:radial-gradient(var(--bd-dot) 1.2px,transparent 1.3px);background-size:20px 20px}
+#board[data-skin=book]{--bd-bg:#ffffff;--bd-dot:#cbdae6;--bd-ink:#122b42;--bd-body:#e8f1f8;--bd-wire:#8aa0b4;--bd-on:#f2a900;--bd-glow:#f2a90088;--bd-text:#122b42;--bd-pin:#fff}
+html[data-theme=dark] #board[data-skin=book]{--bd-bg:#142135;--bd-dot:#304358;--bd-ink:#eaf5ff;--bd-body:#1a2a40;--bd-wire:#5c718a;--bd-on:#ffd23f;--bd-text:#eaf5ff;--bd-pin:#142135}
+#board[data-skin=iec]{--bd-bg:#fbfbf7;--bd-dot:#d9d6c8;--bd-ink:#222;--bd-body:#fff;--bd-wire:#666;--bd-on:#d22;--bd-glow:#d2222244;--bd-text:#222;--bd-pin:#fff}
+#board[data-skin=blue]{--bd-bg:#0f4c8a;--bd-dot:#ffffff30;--bd-ink:#e9f4ff;--bd-body:#0f4c8a;--bd-wire:#9cc8f0;--bd-on:#ffffff;--bd-glow:#ffffffaa;--bd-text:#e9f4ff;--bd-pin:#0f4c8a;
+ background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px)}
+#board[data-skin=neon]{--bd-bg:#07070f;--bd-dot:#ffffff14;--bd-ink:#36f1ff;--bd-body:#0d0d1d;--bd-wire:#3a2b5c;--bd-on:#ff3cf2;--bd-glow:#ff3cf2;--bd-text:#36f1ff;--bd-pin:#07070f}
+#board[data-skin=pcb]{--bd-bg:#14532d;--bd-dot:#0b2e18;--bd-ink:#d4b46a;--bd-body:#1b1b1b;--bd-wire:#b07a2a;--bd-on:#ffcf4a;--bd-glow:#ffcf4a99;--bd-text:#f0f0f0;--bd-pin:#c0c0c0}
+#board[data-skin=block]{--bd-bg:#fff8ee;--bd-dot:#f0dcc0;--bd-ink:#4a3a2a;--bd-body:#fff;--bd-wire:#c9b8a3;--bd-on:#ff7a1a;--bd-glow:#ff7a1a77;--bd-text:#fff;--bd-pin:#fff}
+#board text{font-family:var(--oa-font);pointer-events:none}
+#board .part{cursor:grab}
+#board .body{fill:var(--bd-body);stroke:var(--bd-ink);stroke-width:2}
+#board .sel .body,#board .sel .chip{stroke:#e0245e!important;stroke-width:3}
+#board .pin{fill:var(--bd-pin);stroke:var(--bd-ink);stroke-width:2;cursor:crosshair}
+#board .pin:hover,#board .pin.pending{fill:var(--bd-on)}
+#board .wire{fill:none;stroke:var(--bd-wire);stroke-width:4;stroke-linecap:round;pointer-events:none}
+#board .wire.on{stroke:var(--bd-on);filter:drop-shadow(0 0 4px var(--bd-glow))}
+#board[data-skin=neon] .wire.on{stroke-dasharray:10 8;animation:c-flow .6s linear infinite}
+#board[data-skin=neon] .body{filter:drop-shadow(0 0 4px var(--bd-ink))}
+#board[data-skin=book] .wire.on,#board[data-skin=block] .wire.on{stroke-dasharray:12 8;animation:c-flow 1s linear infinite}
+@keyframes c-flow{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){#board .wire.on{animation:none!important}}
+#board[data-skin=pcb] .wire{stroke-width:5}
+#board[data-skin=block] .wire{stroke-width:7}
+#board .wire-hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+#board .wire-hit:hover{stroke:#ff4d6d55}
+#board .temp{fill:none;stroke:var(--bd-on);stroke-width:3;stroke-dasharray:6 6;pointer-events:none}
+
+@media (max-width:1100px){
+ .c-menu-btn{display:inline-block}
+ #circuit-menu{display:none;position:absolute;top:60px;left:0;right:0;background:var(--oa-panel);border-bottom:1px solid var(--oa-line);padding:12px 18px;flex-direction:column;z-index:20}
+ #circuit-menu.open{display:flex}
+ .c-head-row{position:relative}
+}
+@media (max-width:1000px){
+ .app{grid-template-columns:1fr;height:auto}
+ .mid{order:1}.side.left{order:2}.side.right{order:3}
+ #board{height:520px;flex:none}
+ .side.left{display:grid;grid-template-columns:1fr;max-height:none}
+}
+/* 조각 2: 로그인 단추가 다크모드 단추 바로 앞에 붙는다(둘 다 오른쪽 끝으로). 좁은 화면은 간격을 줄이고 줄바꿈하지 않는다. */
+.c-head-row .account-btn~.theme-btn{margin-left:0}
+.c-menu-btn,.account-btn{white-space:nowrap}
+@media (max-width:520px){
+ .c-head-row{gap:8px;padding:0 10px}
+ .wordmark{font-size:17px;gap:6px}
+ .c-head-row button{padding-left:9px;padding-right:9px}
+ .c-head-row .account-btn{max-width:30vw}
+}
+/* 우리의 AI 공통 색·글꼴 규칙표 (단일 원본)
+   - 색은 --oa-* 토큰에서만 정한다. 학습 홈·실험실·정렬 실험 화면은 각자 쓰던 변수 이름을
+     그대로 쓰되, 아래 별칭 블록이 그 이름을 --oa-* 값에 연결한다.
+   - 모드: html[data-theme=dark|light]. 실험실 코드의 body.light 표시는 빌드 시 넣는
+     동기화 스크립트가 html 쪽 모드와 맞춘다.
+   - 각 페이지 CSS 뒤에 붙기 때문에 예전 색 선언보다 우선한다. */
+
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/Pretendard-Regular.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/Pretendard-Bold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/Pretendard-ExtraBold.subset.woff2) format('woff2')}
+
+:root{
+  color-scheme:light;
+  --oa-font:'Pretendard',system-ui,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --oa-bg:#f2f7fc;
+  --oa-panel:#ffffff;
+  --oa-raised:#e8f1f8;
+  --oa-ink:#122b42;
+  --oa-soft:#425c74;
+  --oa-line:#cbdae6;
+  --oa-primary:#006a80;
+  --oa-primary-wash:#e1f2f7;
+  --oa-signal:#03a9ad;
+  --oa-violet:#6548a3;
+  --oa-warm:#945218;
+  --oa-rose:#b8385b;
+  --oa-focus:#945200;
+  --oa-night:#10283c;
+  --oa-grid:#327ab811;
+  --oa-aura:#d7edf3;
+  --oa-shadow:0 16px 44px #28486b12;
+}
+html[data-theme=dark]{
+  color-scheme:dark;
+  --oa-bg:#0b1324;
+  --oa-panel:#142135;
+  --oa-raised:#1a2a40;
+  --oa-ink:#eaf5ff;
+  --oa-soft:#afc6dc;
+  --oa-line:#304358;
+  --oa-primary:#75e7eb;
+  --oa-primary-wash:#18364a;
+  --oa-signal:#46d9d6;
+  --oa-violet:#cdb9ff;
+  --oa-warm:#ffd692;
+  --oa-rose:#f58ea7;
+  --oa-focus:#ffd582;
+  --oa-night:#13293f;
+  --oa-grid:#5f9bcd12;
+  --oa-aura:#183749;
+  --oa-shadow:0 18px 44px #0003;
+}
+
+/* 학습 홈·참고문헌의 변수 이름 */
+:root,html[data-theme]{
+  --paper:var(--oa-bg);--panel:var(--oa-panel);--ink:var(--oa-ink);--soft:var(--oa-soft);--line:var(--oa-line);
+  --pine:var(--oa-primary);--pinewash:var(--oa-primary-wash);--ochre:var(--oa-warm);--night:var(--oa-night);
+  --focus:var(--oa-focus);--signal:var(--oa-signal);--violet:var(--oa-violet);--grid:var(--oa-grid);
+  --aura:var(--oa-aura);--shadow:var(--oa-shadow);
+}
+
+/* 알고리즘 실험실과 정렬 실험 화면의 변수 이름 */
+body,body.light{
+  color-scheme:inherit;
+  --bg:var(--oa-bg);--surface:var(--oa-panel);--panel:var(--oa-panel);--raised:var(--oa-raised);--panel2:var(--oa-raised);
+  --line:var(--oa-line);--ink:var(--oa-ink);--text:var(--oa-ink);--muted:var(--oa-soft);
+  --accent:var(--oa-primary);--mint:var(--oa-primary);--accent2:var(--oa-violet);--purple:var(--oa-violet);
+  --yellow:var(--oa-warm);--pink:var(--oa-rose);--shadow:var(--oa-shadow);
+}
+
+body{font-family:var(--oa-font)}
+</style></head>
+<body>
+<a class="skip" href="#circuit-main">본문으로 이동</a>
+<header class="c-head"><div class="c-head-row">
+ <a class="wordmark" href="index.html"><span class="c-logo" aria-hidden="true">AI</span>우리의 AI</a>
+ <button id="c-menu-toggle" class="c-menu-btn" aria-controls="circuit-menu" aria-expanded="false">메뉴</button>
+ <nav id="circuit-menu" aria-label="주 메뉴"><a href="index.html#courses">학습 과정</a><a href="index.html#practice">사례와 실습</a><a href="index.html#diagnosis">자가진단</a><a href="index.html#build">알고리즘 만들기<span class="new-badge" data-until="2027-01-11">NEW</span></a><a href="lab.html">알고리즘 실험실</a><a href="circuit.html" aria-current="page">논리 회로 놀이터<span class="new-badge" data-until="2027-01-10">NEW</span></a><a href="references.html">참고문헌</a></nav>
+ <button id="theme-toggle" class="theme-btn" type="button">화면 모드</button>
+</div></header>
+<main id="circuit-main">
+ <div class="c-intro"><h1>논리 회로 놀이터</h1><p>스위치·게이트·램프를 이어 나만의 회로를 만들어 보세요. 왼쪽에서 부품을 누르고, <b>오른쪽 동그라미(출력)</b>를 누른 뒤 <b>다른 부품의 왼쪽 동그라미(입력)</b>를 누르면 선이 이어집니다. 선을 누르면 지워집니다.</p></div>
+ <div class="app" id="app">
+  <aside class="side left" aria-label="부품과 예제">
+   <h2>입력·출력</h2>
+   <div class="pal"><button class="io" data-add="SW">🔘 스위치</button><button class="io" data-add="LAMP">💡 램프</button></div>
+   <h2>게이트</h2>
+   <div class="pal" id="gate-pal"></div>
+   <h2>예제 불러오기</h2>
+   <div class="ex" id="examples"></div>
+   <button id="clear-btn" type="button" class="wide">🧹 모두 지우기</button>
+   <h2>내 회로</h2>
+   <div class="mine" id="mine"></div>
+  </aside>
+  <div class="mid">
+   <div class="tool" role="toolbar" aria-label="회로판 도구">
+    <span class="lbl">모양</span>
+    <div class="skins" id="skins"></div>
+    <span class="sp"></span>
+    <button id="undo" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">↶</button><button id="redo" title="다시 하기 (Ctrl+Y)" aria-label="다시 하기">↷</button>
+    <button id="del" title="고른 부품 지우기 (Delete)" aria-label="고른 부품 지우기">🗑</button>
+    <button id="zout" title="작게" aria-label="작게">－</button><span id="zv" class="lbl" aria-live="polite">140%</span><button id="zin" title="크게" aria-label="크게">＋</button>
+    <button id="fullBtn">⛶ 크게 보기</button>
+   </div>
+   <div class="warn" id="warn" role="status" aria-live="polite" hidden></div>
+   <svg id="board" data-skin="book" role="img" aria-label="회로판"></svg>
+  </div>
+  <aside class="side right" aria-label="결과">
+   <div class="tabs" role="tablist"><button role="tab" id="tab-tt" aria-selected="true" aria-controls="tt">진리표</button><button role="tab" id="tab-nn" aria-selected="false" aria-controls="nn">🧠 뉴런과 비교</button></div>
+   <div id="tt" role="tabpanel" aria-labelledby="tab-tt">
+    <p class="hint">스위치를 모든 경우로 바꿔 보며 램프 결과를 자동으로 채웁니다. 지금 상태 줄은 파란 테두리입니다.</p>
+    <div id="table"></div>
+    <div id="exprs"></div>
+    <h3>스위치</h3>
+    <div id="switches" class="switches"></div>
+    <div class="explain" id="explain" aria-live="polite">부품을 누르면 그 게이트의 규칙이 여기 나옵니다.</div>
+   </div>
+   <div id="nn" role="tabpanel" aria-labelledby="tab-nn" hidden></div>
+  </aside>
+ </div>
+</main>
+<footer class="c-foot"><a href="index.html">우리의 AI 첫 화면</a><a href="lab.html">알고리즘 실험실</a><a href="references.html">참고문헌</a></footer>
+<script>const CIRCUIT_EXAMPLES=[{"id": "and", "title": "① AND 처음 만져 보기", "note": "스위치 A와 B를 눌러 보세요. 둘 다 켜야(1) 램프 X에 불이 들어옵니다.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "A", "x": 40, "y": 80}, {"id": 2, "type": "SW", "name": "B", "x": 40, "y": 200}, {"id": 3, "type": "AND", "x": 200, "y": 130}, {"id": 4, "type": "LAMP", "name": "X", "x": 360, "y": 133}], "wires": [{"from": 1, "to": 3, "pin": 0}, {"from": 2, "to": 3, "pin": 1}, {"from": 3, "to": 4, "pin": 0}]}}, {"id": "nandnot", "title": "② NAND 하나로 NOT", "note": "NAND의 두 입력에 같은 선을 넣으면 NOT(반대로)가 됩니다. NAND 하나로 다른 게이트를 모두 만들 수 있는 첫걸음이에요.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "A", "x": 40, "y": 140}, {"id": 2, "type": "NAND", "x": 200, "y": 135}, {"id": 3, "type": "LAMP", "name": "X", "x": 360, "y": 138}], "wires": [{"from": 1, "to": 2, "pin": 0}, {"from": 1, "to": 2, "pin": 1}, {"from": 2, "to": 3, "pin": 0}]}}, {"id": "xor", "title": "③ NAND 4개로 XOR", "note": "A와 B가 서로 다를 때만 불이 켜지는 XOR입니다. 뉴런 하나로는 못 만들지만, 게이트를 두 층 이상 쌓으면 만들 수 있어요.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "A", "x": 30, "y": 80}, {"id": 2, "type": "SW", "name": "B", "x": 30, "y": 260}, {"id": 3, "type": "NAND", "x": 150, "y": 170}, {"id": 4, "type": "NAND", "x": 290, "y": 90}, {"id": 5, "type": "NAND", "x": 290, "y": 250}, {"id": 6, "type": "NAND", "x": 430, "y": 170}, {"id": 7, "type": "LAMP", "name": "X", "x": 570, "y": 173}], "wires": [{"from": 1, "to": 3, "pin": 0}, {"from": 2, "to": 3, "pin": 1}, {"from": 1, "to": 4, "pin": 0}, {"from": 3, "to": 4, "pin": 1}, {"from": 3, "to": 5, "pin": 0}, {"from": 2, "to": 5, "pin": 1}, {"from": 4, "to": 6, "pin": 0}, {"from": 5, "to": 6, "pin": 1}, {"from": 6, "to": 7, "pin": 0}]}}, {"id": "half", "title": "④ 반가산기 (1+1=10)", "note": "한 자리 이진수 A와 B를 더합니다. S는 합, C는 받아올림이에요. 1+1은 S=0, C=1 → 이진수 10(십진수 2)입니다.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "A", "x": 40, "y": 100}, {"id": 2, "type": "SW", "name": "B", "x": 40, "y": 240}, {"id": 3, "type": "XOR", "x": 220, "y": 100}, {"id": 4, "type": "AND", "x": 220, "y": 240}, {"id": 5, "type": "LAMP", "name": "S", "x": 400, "y": 103}, {"id": 6, "type": "LAMP", "name": "C", "x": 400, "y": 243}], "wires": [{"from": 1, "to": 3, "pin": 0}, {"from": 2, "to": 3, "pin": 1}, {"from": 1, "to": 4, "pin": 0}, {"from": 2, "to": 4, "pin": 1}, {"from": 3, "to": 5, "pin": 0}, {"from": 4, "to": 6, "pin": 0}]}}, {"id": "full", "title": "⑤ 전가산기", "note": "앞자리에서 넘어온 받아올림 Cin까지 세 개를 더합니다. S는 합, C는 다음 자리로 넘기는 받아올림. 이것을 줄줄이 이으면 여러 자리 덧셈기가 됩니다.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "A", "x": 30, "y": 60}, {"id": 2, "type": "SW", "name": "B", "x": 30, "y": 180}, {"id": 3, "type": "SW", "name": "Cin", "x": 30, "y": 330}, {"id": 4, "type": "XOR", "x": 170, "y": 100}, {"id": 5, "type": "XOR", "x": 340, "y": 170}, {"id": 6, "type": "AND", "x": 340, "y": 300}, {"id": 7, "type": "AND", "x": 170, "y": 420}, {"id": 8, "type": "OR", "x": 500, "y": 360}, {"id": 9, "type": "LAMP", "name": "S", "x": 520, "y": 173}, {"id": 10, "type": "LAMP", "name": "C", "x": 660, "y": 363}], "wires": [{"from": 1, "to": 4, "pin": 0}, {"from": 2, "to": 4, "pin": 1}, {"from": 4, "to": 5, "pin": 0}, {"from": 3, "to": 5, "pin": 1}, {"from": 4, "to": 6, "pin": 0}, {"from": 3, "to": 6, "pin": 1}, {"from": 1, "to": 7, "pin": 0}, {"from": 2, "to": 7, "pin": 1}, {"from": 6, "to": 8, "pin": 0}, {"from": 7, "to": 8, "pin": 1}, {"from": 5, "to": 9, "pin": 0}, {"from": 8, "to": 10, "pin": 0}]}}, {"id": "major", "title": "⑥ 셋 중 둘 이상 찬성", "note": "세 사람 A·B·C 중 두 명 이상이 찬성(1)하면 램프 X가 켜지는 다수결 회로입니다.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "A", "x": 30, "y": 60}, {"id": 2, "type": "SW", "name": "B", "x": 30, "y": 200}, {"id": 3, "type": "SW", "name": "C", "x": 30, "y": 340}, {"id": 4, "type": "AND", "x": 170, "y": 60}, {"id": 5, "type": "AND", "x": 170, "y": 200}, {"id": 6, "type": "AND", "x": 170, "y": 330}, {"id": 7, "type": "OR", "x": 320, "y": 120}, {"id": 8, "type": "OR", "x": 460, "y": 220}, {"id": 9, "type": "LAMP", "name": "X", "x": 590, "y": 223}], "wires": [{"from": 1, "to": 4, "pin": 0}, {"from": 2, "to": 4, "pin": 1}, {"from": 2, "to": 5, "pin": 0}, {"from": 3, "to": 5, "pin": 1}, {"from": 1, "to": 6, "pin": 0}, {"from": 3, "to": 6, "pin": 1}, {"from": 4, "to": 7, "pin": 0}, {"from": 5, "to": 7, "pin": 1}, {"from": 7, "to": 8, "pin": 0}, {"from": 6, "to": 8, "pin": 1}, {"from": 8, "to": 9, "pin": 0}]}}, {"id": "latch", "title": "⑦ 기억하는 회로", "note": "S(켜기)를 눌렀다 떼도 Q가 계속 켜져 있어요. R(끄기)을 눌렀다 떼야 꺼집니다. NOR 두 개가 서로의 출력을 되먹여 1비트를 기억하는 래치입니다.", "circuit": {"parts": [{"id": 1, "type": "SW", "name": "S", "x": 40, "y": 80}, {"id": 2, "type": "SW", "name": "R", "x": 40, "y": 300}, {"id": 3, "type": "NOR", "x": 240, "y": 90}, {"id": 4, "type": "NOR", "x": 240, "y": 280}, {"id": 5, "type": "LAMP", "name": "Q", "x": 430, "y": 283}], "wires": [{"from": 1, "to": 3, "pin": 0}, {"from": 4, "to": 3, "pin": 1}, {"from": 2, "to": 4, "pin": 0}, {"from": 3, "to": 4, "pin": 1}, {"from": 4, "to": 5, "pin": 0}]}}];
+// 논리 회로 놀이터 — 순수 계산 모듈 (화면 코드 없음, node 시험 가능)
+// Circuit = {parts:[{id,type,x,y,name?,on?}], wires:[{from,to,pin}]}
+var CircuitEngine=(()=>{
+  const GATES=['AND','OR','NOT','NAND','NOR','XOR','XNOR'];
+  const TYPES=['SW','LAMP',...GATES];
+  const LIMITS={parts:60,switches:8,lamps:6,shareBytes:8192};
+  const NAMES={SW:'ABCDEFGH',LAMP:'XYZUVW'};
+  const NAME_RE=/^[A-Za-z][A-Za-z0-9]{0,3}$/;
+  const MAX_ROUNDS=100,MAX_TABLE_INPUTS=6;
+  const RULE={AND:(a,b)=>a&&b,OR:(a,b)=>a||b,NOT:a=>!a,NAND:(a,b)=>!(a&&b),NOR:(a,b)=>!(a||b),XOR:(a,b)=>a!==b,XNOR:(a,b)=>a===b};
+
+  const inputCount=t=>t==='SW'?0:(t==='NOT'||t==='LAMP')?1:2;
+  const byName=(a,b)=>a.name<b.name?-1:a.name>b.name?1:0;
+  const named=c=>c.parts.filter(p=>p.type==='SW'||p.type==='LAMP');
+
+  function nextName(c,type){
+    if(!NAMES[type])return null;
+    if(c.parts.filter(p=>p.type===type).length>=(type==='SW'?LIMITS.switches:LIMITS.lamps))return null;
+    const used=new Set(named(c).map(p=>p.name));
+    for(const ch of NAMES[type])if(!used.has(ch))return ch;
+    return null;
+  }
+  function connect(c,from,to,pin){
+    return {parts:c.parts,wires:[...c.wires.filter(w=>!(w.to===to&&w.pin===pin)),{from,to,pin}]};
+  }
+  function removePart(c,id){
+    return {parts:c.parts.filter(p=>p.id!==id),wires:c.wires.filter(w=>w.from!==id&&w.to!==id)};
+  }
+  function hasCycle(c){
+    const next=new Map();for(const w of c.wires){if(!next.has(w.from))next.set(w.from,[]);next.get(w.from).push(w.to)}
+    const state=new Map();// 1 방문 중, 2 끝
+    const visit=id=>{state.set(id,1);for(const n of next.get(id)||[]){const s=state.get(n);if(s===1)return true;if(!s&&visit(n))return true}state.set(id,2);return false};
+    return c.parts.some(p=>!state.get(p.id)&&visit(p.id));
+  }
+  // 직전 값에서 출발해 부품 순서대로 제자리 갱신을 반복한다. 한 바퀴 동안 변화가 없으면 안정.
+  function evaluate(c,opt={}){
+    const inputs=opt.inputs,prev=opt.prev||{};
+    const src=new Map();for(const w of c.wires)src.set(w.to+':'+w.pin,w.from);
+    const v={};for(const p of c.parts)v[p.id]=!!prev[p.id];
+    const read=(id,pin)=>{const f=src.get(id+':'+pin);return f===undefined?false:!!v[f]};
+    for(let round=0;round<MAX_ROUNDS;round++){
+      let changed=false;
+      for(const p of c.parts){
+        let o;
+        if(p.type==='SW')o=inputs&&p.name in inputs?!!inputs[p.name]:!!p.on;
+        else if(p.type==='LAMP')o=read(p.id,0);
+        else o=!!RULE[p.type](read(p.id,0),read(p.id,1));
+        if(v[p.id]!==o){v[p.id]=o;changed=true}
+      }
+      if(!changed)return {values:v,stable:true};
+    }
+    return {values:v,stable:false};
+  }
+  function truthTable(c){
+    const sw=c.parts.filter(p=>p.type==='SW').sort(byName),lp=c.parts.filter(p=>p.type==='LAMP').sort(byName);
+    if(!sw.length||!lp.length)return {kind:'empty'};
+    if(sw.length>MAX_TABLE_INPUTS)return {kind:'too-many'};
+    if(hasCycle(c))return {kind:'sequential'};
+    const rows=[];
+    for(let m=0;m<1<<sw.length;m++){
+      const bits=sw.map((_,i)=>m>>(sw.length-1-i)&1),inputs={};sw.forEach((s,i)=>inputs[s.name]=!!bits[i]);
+      const v=evaluate(c,{inputs}).values;rows.push({in:bits,out:lp.map(l=>v[l.id]?1:0)});
+    }
+    return {kind:'table',inputs:sw.map(s=>s.name),outputs:lp.map(l=>l.name),rows};
+  }
+  const wrap=s=>/^[A-Za-z][A-Za-z0-9]*$|^[01]$|^¬/.test(s)?s:'('+s+')';
+  function expression(c,lampId){
+    const parts=new Map(c.parts.map(p=>[p.id,p])),src=new Map();for(const w of c.wires)src.set(w.to+':'+w.pin,w.from);
+    // 한 출력이 여러 입력으로 갈라지면 식이 두 배씩 커진다: 계산 횟수와 길이에 한도를 둔다.
+    let budget=4*c.parts.length+20;const TOO_LONG={};
+    const go=(id,seen)=>{
+      if(--budget<0)throw TOO_LONG;
+      const p=parts.get(id);if(!p)return '0';
+      if(p.type==='SW')return p.name;
+      if(seen.has(id))return '…';
+      const s2=new Set(seen);s2.add(id);
+      const inp=pin=>{const f=src.get(id+':'+pin);return f===undefined?'0':go(f,s2)};
+      if(p.type==='LAMP')return inp(0);
+      if(p.type==='NOT')return '¬'+wrap(inp(0));
+      const op={AND:'∧',OR:'∨',NAND:'∧',NOR:'∨',XOR:'⊕',XNOR:'⊕'}[p.type];
+      const body=wrap(inp(0))+' '+op+' '+wrap(inp(1));
+      return p.type==='NAND'||p.type==='NOR'||p.type==='XNOR'?'¬('+body+')':body;
+    };
+    const long='(식이 너무 길어서 생략했어요)';
+    try{const s=go(lampId,new Set());return s.length>300?long:s}catch(e){if(e===TOO_LONG)return long;throw e}
+  }
+  // 검사하고 필요한 칸만 남긴 새 회로를 돌려준다. 틀리면 null.
+  function validate(o){
+    if(!o||typeof o!=='object'||!Array.isArray(o.parts)||!Array.isArray(o.wires))return null;
+    if(o.parts.length>LIMITS.parts||o.wires.length>LIMITS.parts*2)return null;
+    const parts=[],ids=new Map(),names=new Set();let sw=0,lp=0;
+    for(const p of o.parts){
+      if(!p||typeof p!=='object'||!Number.isInteger(p.id)||p.id<1||ids.has(p.id)||!TYPES.includes(p.type))return null;
+      if(!Number.isFinite(p.x)||!Number.isFinite(p.y))return null;
+      const q={id:p.id,type:p.type,x:p.x,y:p.y};
+      if(p.type==='SW'||p.type==='LAMP'){
+        if(typeof p.name!=='string'||!NAME_RE.test(p.name)||names.has(p.name))return null;
+        names.add(p.name);q.name=p.name;if(p.type==='SW'){sw++;q.on=!!p.on}else lp++;
+      }
+      ids.set(p.id,q);parts.push(q);
+    }
+    if(sw>LIMITS.switches||lp>LIMITS.lamps)return null;
+    const wires=new Map();
+    for(const w of o.wires){
+      if(!w||typeof w!=='object')return null;
+      const f=ids.get(w.from),t=ids.get(w.to);
+      if(!f||!t||f.type==='LAMP'||!Number.isInteger(w.pin)||w.pin<0||w.pin>=inputCount(t.type))return null;
+      wires.set(w.to+':'+w.pin,{from:w.from,to:w.to,pin:w.pin});
+    }
+    return {parts,wires:[...wires.values()]};
+  }
+  function encodeShare(c){
+    const v=validate(c);if(!v)return '';
+    const bytes=new TextEncoder().encode(JSON.stringify(v));let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function decodeShare(s){
+    if(typeof s!=='string'||!/^[A-Za-z0-9_-]+$/.test(s)||s.length>Math.ceil(LIMITS.shareBytes*4/3)+4)return null;
+    try{
+      const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));
+      if(bin.length>LIMITS.shareBytes)return null;
+      const bytes=Uint8Array.from(bin,ch=>ch.charCodeAt(0));
+      return validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+    }catch{return null}
+  }
+  return {GATES,TYPES,LIMITS,inputCount,nextName,connect,removePart,hasCycle,evaluate,truthTable,expression,validate,encodeShare,decodeShare};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=CircuitEngine;
+
+// 논리 회로 놀이터 — 브라우저 저장 형식 (CircuitEngine 뒤에 불러온다)
+// 저장 회로마다 id·updatedAt·deleted를 두어 조각 2의 기기 간 합치기에 대비한다.
+var CircuitStore=(()=>{
+  const KEY='our-ai-circuit-v1',MAX_SAVED=30,TOMBSTONE_DAYS=30,DAY=864e5;
+  const SKINS=['book','iec','blue','neon','pcb','block'];
+  const fresh=()=>({v:1,current:null,skin:'book',zoom:1.4,saved:[]});
+  const clampZoom=z=>Number.isFinite(z)?Math.min(2.4,Math.max(0.6,Math.round(z*10)/10)):1.4;
+  const cleanName=s=>{const t=String(s??'').trim().slice(0,40);return t||'이름 없는 회로'};
+  function checkEntry(e){
+    if(!e||typeof e!=='object'||typeof e.id!=='string'||!e.id||typeof e.name!=='string'||!Number.isFinite(e.updatedAt))return null;
+    const circuit=CircuitEngine.validate(e.circuit);if(!circuit)return null;
+    return {id:e.id,name:cleanName(e.name),circuit,updatedAt:e.updatedAt,deleted:!!e.deleted};
+  }
+  function load(storage){
+    let raw;try{raw=storage.getItem(KEY)}catch{return fresh()}
+    if(!raw)return fresh();
+    let o;try{o=JSON.parse(raw)}catch{return fresh()}
+    if(!o||typeof o!=='object'||o.v!==1)return fresh();
+    const ids=new Set(),saved=[];
+    for(const e of Array.isArray(o.saved)?o.saved:[]){const c=checkEntry(e);if(c&&!ids.has(c.id)){ids.add(c.id);saved.push(c)}}
+    return {v:1,current:o.current?CircuitEngine.validate(o.current):null,skin:SKINS.includes(o.skin)?o.skin:'book',zoom:'zoom' in o?clampZoom(o.zoom):1.4,saved};
+  }
+  function save(storage,state){
+    try{storage.setItem(KEY,JSON.stringify({v:1,current:state.current||null,skin:state.skin,zoom:state.zoom,saved:state.saved||[]}))}catch{return false}
+    // 로그인 동기화(sync.js)에 알린다. 서버 업로드는 2초 묶음.
+    try{if(typeof dispatchEvent==='function'&&typeof CustomEvent==='function')dispatchEvent(new CustomEvent('our-ai-saved',{detail:KEY}))}catch{}
+    return true
+  }
+  const addEntry=(saved,name,circuit,now,makeId)=>[...saved,{id:makeId(),name:cleanName(name),circuit,updatedAt:now,deleted:false}];
+  const renameEntry=(saved,id,name,now)=>saved.map(e=>e.id===id?{...e,name:cleanName(name),updatedAt:now}:e);
+  const deleteEntry=(saved,id,now)=>saved.map(e=>e.id===id?{...e,deleted:true,updatedAt:now}:e);
+  const liveEntries=saved=>saved.filter(e=>!e.deleted).sort((a,b)=>b.updatedAt-a.updatedAt);
+  function prune(saved,now){
+    const keep=new Set(liveEntries(saved).slice(0,MAX_SAVED).map(e=>e.id));
+    return saved.filter(e=>e.deleted?now-e.updatedAt<=TOMBSTONE_DAYS*DAY:keep.has(e.id));
+  }
+  return {KEY,MAX_SAVED,TOMBSTONE_DAYS,SKINS,load,save,addEntry,renameEntry,deleteEntry,liveEntries,prune};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=CircuitStore;
+
+// 논리 회로 놀이터 — SVG 회로판(6가지 모양·끌기·잇기·확대). 계산은 CircuitEngine, 상태는 ui.js가 가진다.
+var CircuitBoard=(()=>{
+  const NS='http://www.w3.org/2000/svg';
+  const KO={AND:'그리고',OR:'또는',NOT:'반대로',NAND:'그리고 반대',NOR:'또는 반대',XOR:'다르면',XNOR:'같으면'};
+  const BLOCKC={AND:'#3b82f6',OR:'#16a34a',NOT:'#f59e0b',NAND:'#7c3aed',NOR:'#0d9488',XOR:'#e11d48',XNOR:'#a16207'};
+  const CHIP={AND:'74HC08',OR:'74HC32',NOT:'74HC04',NAND:'74HC00',NOR:'74HC02',XOR:'74HC86',XNOR:'74HC266'};
+  const IEC={AND:'&',NAND:'&',OR:'≥1',NOR:'≥1',NOT:'1',XOR:'=1',XNOR:'=1'};
+  const inv=t=>t==='NAND'||t==='NOR'||t==='XNOR'||t==='NOT';
+  const size=t=>t==='SW'?[56,40]:t==='LAMP'?[50,44]:[76,50];
+  const nIn=t=>CircuitEngine.inputCount(t);
+  const inPos=(p,i)=>{const[,h]=size(p.type);return [p.x,p.y+(nIn(p.type)===1?h/2:(i===0?h*0.3:h*0.7))]};
+  const outPos=p=>{const[w,h]=size(p.type);return [p.x+w+12,p.y+h/2]};
+  const STRAIGHT=['pcb','blue','iec'];
+
+  function create(svg,on={}){
+    let circuit={parts:[],wires:[]},skin='book',zoom=1.4,values={},sel=null,pending=null;
+    const el=(t,a,parent)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e};
+    const txt=(g,x,y,s,a={})=>{const t=el('text',{x,y,'text-anchor':'middle','font-weight':800,fill:'var(--bd-text)',...a},g);t.textContent=s;return t};
+    const byId=id=>circuit.parts.find(p=>p.id===id);
+    const pos=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom}};
+    const wirePath=(x1,y1,x2,y2,pin)=>{
+      if(STRAIGHT.includes(skin)){const mx=Math.max(x1+10,x2-22-pin*14);return `M${x1},${y1} H${mx} V${y2} H${x2}`}
+      const mx=(x1+x2)/2;return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+    };
+
+    function shape(g,t){
+      const bub=cx=>el('circle',{cx,cy:25,r:5,class:'body'},g);
+      if(skin==='iec'){el('rect',{x:14,y:2,width:46,height:46,class:'body'},g);if(inv(t))bub(65);txt(g,37,31,IEC[t],{'font-size':16});return}
+      if(skin==='block'){el('rect',{x:4,y:0,width:66,height:50,rx:14,fill:BLOCKC[t],stroke:'#00000033','stroke-width':2,class:'chip'},g);
+        txt(g,37,22,KO[t],{'font-size':KO[t].length>3?11:15});txt(g,37,40,t,{'font-size':10,opacity:.85});return}
+      if(skin==='pcb'){el('rect',{x:8,y:2,width:60,height:46,rx:4,fill:'#1b1b1b',stroke:'#000','stroke-width':1,class:'chip'},g);
+        el('path',{d:'M8,19 A6,6 0 0 1 8,31',fill:'#444'},g);el('circle',{cx:16,cy:9,r:2,fill:'#666'},g);
+        txt(g,40,24,t,{'font-size':13,fill:'#f0f0f0'});txt(g,40,38,CHIP[t],{'font-size':8,fill:'#a8a8a8','font-weight':400});return}
+      if(t==='AND'||t==='NAND'){el('path',{d:'M14,4 H38 A21,21 0 0 1 38,46 H14 Z',class:'body'},g);if(t==='NAND')bub(64)}
+      else if(t==='NOT'){el('path',{d:'M16,6 L54,25 L16,44 Z',class:'body'},g);bub(60)}
+      else{if(t[0]==='X')el('path',{d:'M8,4 Q20,25 8,46',fill:'none',stroke:'var(--bd-ink)','stroke-width':2},g);
+        el('path',{d:'M14,4 Q40,4 58,25 Q40,46 14,46 Q26,25 14,4 Z',class:'body'},g);if(t==='NOR'||t==='XNOR')bub(64)}
+      txt(g,t==='NOT'?28:30,29,t,{'font-size':t.length>3?10:11});
+    }
+    function drawSwitch(g,p,w,h){
+      if(skin==='pcb'){el('rect',{width:w,height:h,rx:6,fill:'#e8e8e8',stroke:'#333','stroke-width':2,class:'chip'},g);
+        el('rect',{x:5,y:12,width:28,height:16,rx:8,fill:p.on?'#22c55e':'#777'},g);el('circle',{cx:p.on?25:13,cy:20,r:7,fill:'#fff',stroke:'#333'},g);
+        txt(g,44,25,p.name,{'font-size':p.name.length>1?9:12,style:'fill:#222'});return}
+      if(skin==='block'){el('rect',{width:w,height:h,rx:14,fill:p.on?'#ff7a1a':'#d6c7b4',class:'chip',stroke:'#00000033','stroke-width':2},g);
+        txt(g,w/2-4,h/2+5,p.name+(p.on?' 켜짐':' 꺼짐'),{'font-size':p.name.length>1?10:12,style:'fill:#3a2a1a'});return}
+      el('rect',{width:w,height:h,rx:10,class:'body',style:p.on?'fill:var(--bd-on)':''},g);
+      const dark=p.on&&(skin==='book'||skin==='blue');
+      txt(g,w/2-6,h/2+5,p.name+' '+(p.on?'1':'0'),{'font-size':p.name.length>1?11:16,style:dark?'fill:'+(skin==='blue'?'#0f4c8a':'#122b42'):p.on&&skin==='iec'?'fill:#fff':''});
+    }
+    function drawLamp(g,p,lit,w,h){
+      const cx=w/2+4,cy=h/2;
+      if(skin==='pcb'){el('path',{d:`M${cx-13},${cy+12} V${cy-4} A13,13 0 0 1 ${cx+13},${cy-4} V${cy+12} Z`,fill:lit?'#ff3b30':'#5a1a17',stroke:'#222','stroke-width':2,class:'chip',style:lit?'filter:drop-shadow(0 0 12px #ff3b30)':''},g);
+        txt(g,cx,cy+28,p.name,{'font-size':12,fill:'#f0f0f0'});return}
+      if(skin==='block'){el('circle',{cx,cy,r:20,fill:lit?'#ffd23f':'#eee',stroke:'#00000033','stroke-width':3,class:'chip',style:lit?'filter:drop-shadow(0 0 12px #ffb000)':''},g);
+        txt(g,cx,cy+6,lit?'😃':'😴',{'font-size':18});txt(g,cx,cy+36,p.name,{style:'fill:#4a3a2a','font-size':12});return}
+      el('circle',{cx,cy,r:18,class:'body',style:lit?'fill:var(--bd-on);filter:drop-shadow(0 0 12px var(--bd-glow))':''},g);
+      txt(g,cx,cy+5,p.name,{'font-size':p.name.length>1?11:16,style:lit&&(skin==='book'||skin==='blue')?'fill:#122b42':lit&&skin==='iec'?'fill:#fff':''});
+    }
+    function render(){
+      svg.replaceChildren();svg.dataset.skin=skin;
+      svg.setAttribute('aria-label',`회로판: 부품 ${circuit.parts.length}개, 선 ${circuit.wires.length}개`);
+      const root=el('g',{transform:`scale(${zoom})`},svg);
+      for(const w of circuit.wires){
+        const a=byId(w.from),b=byId(w.to);if(!a||!b)continue;
+        const[x1,y1]=outPos(a),[x2,y2]=inPos(b,w.pin),d=wirePath(x1,y1,x2,y2,w.pin);
+        el('path',{d,class:'wire'+(values[a.id]?' on':'')},root);
+        if(skin==='pcb')el('circle',{cx:x1,cy:y1,r:4,fill:'var(--bd-wire)'},root);
+        const hit=el('path',{d,class:'wire-hit'},root);
+        hit.addEventListener('pointerdown',e=>{e.stopPropagation();change({parts:circuit.parts,wires:circuit.wires.filter(x=>x!==w)})});
+      }
+      for(const p of circuit.parts){
+        const g=el('g',{transform:`translate(${p.x},${p.y})`,class:'part'+(sel===p.id?' sel':''),'data-id':p.id,'data-type':p.type,...(p.name?{'data-name':p.name}:{})},root);
+        const[w,h]=size(p.type);
+        el('rect',{x:-2,y:-2,width:w+4,height:h+4,fill:'transparent'},g);
+        if(p.type==='SW')drawSwitch(g,p,w,h);else if(p.type==='LAMP')drawLamp(g,p,values[p.id],w,h);else shape(g,p.type);
+        for(let i=0;i<nIn(p.type);i++){
+          const[x,y]=inPos(p,i);el('line',{x1:x-p.x,y1:y-p.y,x2:x-p.x+14,y2:y-p.y,stroke:'var(--bd-ink)','stroke-width':2},g);
+          const c=el('circle',{cx:x-p.x,cy:y-p.y,r:7,class:'pin in','data-pin':i},g);
+          c.addEventListener('pointerdown',e=>{e.stopPropagation();if(pending!=null)finishWire(p.id,i)});
+        }
+        if(p.type!=='LAMP'){
+          const[x,y]=outPos(p);el('line',{x1:x-p.x-20,y1:y-p.y,x2:x-p.x,y2:y-p.y,stroke:'var(--bd-ink)','stroke-width':2},g);
+          const c=el('circle',{cx:x-p.x,cy:y-p.y,r:7,class:'pin out'+(pending===p.id?' pending':'')},g);
+          c.addEventListener('pointerdown',e=>{e.stopPropagation();startWire(e,p)});
+        }
+        g.addEventListener('pointerdown',e=>{e.stopPropagation();startDrag(e,p)});
+      }
+      return root;
+    }
+    function change(next){circuit=next;on.onChange&&on.onChange(next)}
+    function finishWire(toId,pin){
+      const from=pending;pending=null;
+      if(from===toId||!byId(from)||!byId(toId)){render();return}
+      change(CircuitEngine.connect(circuit,from,toId,pin));
+    }
+    // 출력 동그라미: 누르면 잇기 대기. 끌어서 입력 위에 놓아도 연결.
+    function startWire(e,p){
+      pending=p.id;const root=render();const[x1,y1]=outPos(p);
+      const temp=el('path',{class:'temp',d:''},root);let moved=false;
+      const mv=ev=>{const q=pos(ev);moved=true;temp.setAttribute('d',`M${x1},${y1} L${q.x},${q.y}`)};
+      const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);temp.remove();
+        if(!moved)return;const t=document.elementFromPoint(ev.clientX,ev.clientY);
+        if(t&&t.classList&&t.classList.contains('in')){const g=t.closest('g.part');finishWire(+g.dataset.id,+t.dataset.pin)}};
+      addEventListener('pointermove',mv);addEventListener('pointerup',up);
+    }
+    function startDrag(e,p){
+      if(pending!=null){pending=null}
+      sel=p.id;on.onSelect&&on.onSelect(p);
+      const pt=pos(e),ox=pt.x-p.x,oy=pt.y-p.y;let moved=false,cur=p;
+      const mv=ev=>{const q=pos(ev);const nx=Math.max(0,Math.round((q.x-ox)/10)*10),ny=Math.max(0,Math.round((q.y-oy)/10)*10);
+        if(nx!==cur.x||ny!==cur.y){cur={...cur,x:nx,y:ny};circuit={parts:circuit.parts.map(x=>x.id===p.id?cur:x),wires:circuit.wires};moved=true;render()}};
+      const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);
+        if(moved)change(circuit);else if(p.type==='SW'&&on.onToggle)on.onToggle(p.id);else render()};
+      addEventListener('pointermove',mv);addEventListener('pointerup',up);render();
+    }
+    svg.addEventListener('pointerdown',()=>{pending=null;if(sel!=null){sel=null;on.onSelect&&on.onSelect(null)}render()});
+    // 지금 보이는 영역에서 다른 부품과 겹치지 않는 첫 자리
+    function freeSpot(type){
+      const[w,h]=size(type),W=Math.max(300,svg.clientWidth/zoom-w-40),H=Math.max(200,svg.clientHeight/zoom-h-20);
+      const boxes=circuit.parts.map(p=>{const[pw,ph]=size(p.type);return [p.x-24,p.y-14,p.x+pw+30,p.y+ph+14]});
+      for(let y=30;y<=H;y+=20)for(let x=40;x<=W;x+=20){
+        if(!boxes.some(([a,b,c,d])=>x<c&&x+w>a&&y<d&&y+h>b))return [x,y];
+      }
+      return [40+Math.round(Math.random()*20)*10,30+Math.round(Math.random()*20)*10];
+    }
+    return {
+      setCircuit(c){circuit=c;if(sel!=null&&!byId(sel))sel=null;if(pending!=null&&!byId(pending))pending=null;render()},
+      getCircuit:()=>circuit,
+      setSkin(s){skin=s;render()},
+      setZoom(z){zoom=z;render()},
+      setValues(v){values=v||{}},
+      render,
+      // 한도를 넘으면 null
+      addPart(type){
+        const c=circuit;if(c.parts.length>=CircuitEngine.LIMITS.parts)return null;
+        let name;if(type==='SW'||type==='LAMP'){name=CircuitEngine.nextName(c,type);if(!name)return null}
+        const id=c.parts.reduce((m,p)=>Math.max(m,p.id),0)+1,[x,y]=freeSpot(type);
+        const part={id,type,x,y,...(name?{name}:{}),...(type==='SW'?{on:false}:{})};
+        sel=id;change({parts:[...c.parts,part],wires:c.wires});return part;
+      },
+      deleteSelected(){if(sel==null)return false;const id=sel;sel=null;if(pending===id)pending=null;change(CircuitEngine.removePart(circuit,id));on.onSelect&&on.onSelect(null);return true},
+      selected:()=>sel==null?null:byId(sel),
+      partSize:size
+    };
+  }
+  return {create};
+})();
+
+// 논리 회로 놀이터 — 화면 연결(부품 칸·예제·모양·확대·진리표·저장·공유·되돌리기·뉴런 비교)
+(()=>{
+  const $=id=>document.getElementById(id);
+  const E=CircuitEngine,St=CircuitStore;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const SAY={
+    AND:'<b>AND (그리고)<\/b> — 두 입력이 <b>모두<\/b> 1일 때만 1. 비유: 문 두 개가 다 열려야 지나갈 수 있다.',
+    OR:'<b>OR (또는)<\/b> — 하나라도 1이면 1. 비유: 앞문이든 뒷문이든 하나만 열려도 들어간다.',
+    NOT:'<b>NOT (반대로)<\/b> — 1은 0으로, 0은 1로 뒤집는다.',
+    NAND:'<b>NAND (AND의 반대)<\/b> — 둘 다 1일 때만 0. <b>NAND 하나만으로 모든 회로를 만들 수 있다<\/b>(만능 게이트).',
+    NOR:'<b>NOR (OR의 반대)<\/b> — 둘 다 0일 때만 1. NOR도 만능 게이트다.',
+    XOR:'<b>XOR (서로 다르면)<\/b> — 두 입력이 다를 때만 1. 뉴런 하나로는 못 만드는 유명한 문제.',
+    XNOR:'<b>XNOR (서로 같으면)<\/b> — 두 입력이 같을 때 1. 같은지 비교하는 부품.',
+    SW:'<b>스위치<\/b> — 눌러서 0(꺼짐)과 1(켜짐)을 바꾸는 입력.',
+    LAMP:'<b>램프<\/b> — 들어온 값이 1이면 불이 켜지는 출력.'};
+  const SKIN_LABEL={book:'📘 교과서',iec:'▭ 국제표준 기호',blue:'📐 청사진',neon:'🌃 네온',pcb:'🟩 실물 기판',block:'🧱 블록(한글)'};
+  const EXAMPLES=CIRCUIT_EXAMPLES;
+  const storage=(()=>{try{return window.localStorage}catch{return {getItem(){throw 0},setItem(){throw 0}}}})();
+
+  const saved0=St.load(storage);
+  const S={circuit:saved0.current||null,skin:saved0.skin,zoom:saved0.zoom,saved:saved0.saved,prev:{},undo:[],redo:[]};
+  const board=CircuitBoard.create($('board'),{
+    onChange:c=>commit(c),
+    onSelect:p=>{$('explain').innerHTML=p?SAY[p.type]:'부품을 누르면 그 게이트의 규칙이 여기 나옵니다.'},
+    onToggle:id=>toggle(id)});
+
+  function warn(msg){const w=$('warn');w.textContent=msg||'';w.hidden=!msg}
+  function persist(){return St.save(storage,{current:S.circuit,skin:S.skin,zoom:S.zoom,saved:S.saved})}
+  // 모든 회로 변경은 여기를 거친다: 되돌리기 쌓기·저장·다시 그리기
+  function commit(c,opt={}){
+    // 깨진 회로(예: 없는 부품을 가리키는 선)는 저장하지 않는다
+    const v=E.validate(c);if(!v){warn('회로를 바꾸지 못했어요. 다시 시도해 주세요.');refresh();return}c=v;
+    if(opt.undo!==false&&S.circuit){S.undo.push(S.circuit);if(S.undo.length>50)S.undo.shift();S.redo=[]}
+    S.circuit=c;persist();refresh();
+  }
+  function toggle(id){
+    commit({parts:S.circuit.parts.map(p=>p.id===id?{...p,on:!p.on}:p),wires:S.circuit.wires},{undo:false});
+  }
+  function refresh(){
+    const r=E.evaluate(S.circuit,{prev:S.prev});S.prev=r.values;
+    board.setValues(r.values);board.setCircuit(S.circuit);
+    if(!r.stable)warn('⚠ 흔들림: 이 회로는 값이 계속 바뀌어 멈추지 않아요. 되먹임 선을 바꿔 보세요.');
+    else if(!$('warn').dataset.sticky)warn('');
+    renderTable(r.values);renderSwitches();$('undo').disabled=!S.undo.length;$('redo').disabled=!S.redo.length;
+  }
+  function renderTable(values){
+    const T=$('table'),X=$('exprs'),t=E.truthTable(S.circuit);
+    const lamps=S.circuit.parts.filter(p=>p.type==='LAMP').sort((a,b)=>a.name<b.name?-1:1);
+    if(t.kind==='empty')T.innerHTML='<p class="hint">스위치와 램프를 하나 이상 놓고 이으면 표가 생깁니다.<\/p>';
+    else if(t.kind==='too-many')T.innerHTML='<p class="hint">스위치 6개까지 표로 보여 줍니다.<\/p>';
+    else if(t.kind==='sequential')T.innerHTML='<p class="hint seq">이 회로는 기억을 가져서 같은 입력에도 결과가 달라질 수 있어요. 스위치를 차례로 눌러 보세요.<\/p>'+
+      '<table><tr>'+lamps.map(l=>'<th>💡'+esc(l.name)+'<\/th>').join('')+'<\/tr><tr>'+lamps.map(l=>'<td class="'+(values[l.id]?'one':'')+'">'+(values[l.id]?1:0)+'<\/td>').join('')+'<\/tr><\/table>';
+    else{
+      const sw=Object.fromEntries(S.circuit.parts.filter(p=>p.type==='SW').map(p=>[p.name,p.on?1:0]));
+      let h='<div class="tablewrap"><table><caption class="sr-only" hidden>진리표<\/caption><tr>'+t.inputs.map(n=>'<th scope="col">'+esc(n)+'<\/th>').join('')+t.outputs.map(n=>'<th scope="col">💡'+esc(n)+'<\/th>').join('')+'<\/tr>';
+      for(const r of t.rows){const now=t.inputs.every((n,i)=>sw[n]===r.in[i]);
+        h+='<tr'+(now?' class="now" aria-current="true"':'')+'>'+r.in.map(b=>'<td>'+b+'<\/td>').join('')+r.out.map(b=>'<td class="'+(b?'one':'')+'">'+b+'<\/td>').join('')+'<\/tr>'}
+      T.innerHTML=h+'<\/table><\/div>';
+    }
+    X.innerHTML=lamps.map(l=>'<div class="expr">💡'+esc(l.name)+' = '+esc(E.expression(S.circuit,l.id))+'<\/div>').join('');
+  }
+  function renderSwitches(){
+    const sw=S.circuit.parts.filter(p=>p.type==='SW').sort((a,b)=>a.name<b.name?-1:1);
+    $('switches').innerHTML=sw.length?sw.map(p=>`<button type="button" data-switch="${esc(p.name)}" data-id="${p.id}" aria-pressed="${!!p.on}">${esc(p.name)} ${p.on?1:0}<\/button>`).join(''):'<p class="hint">스위치가 없어요.<\/p>';
+  }
+  $('switches').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)toggle(+b.dataset.id)});
+
+  // 부품 칸
+  $('gate-pal').innerHTML=E.GATES.map(g=>`<button type="button" data-add="${g}">${g}<\/button>`).join('');
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.add,p=board.addPart(t);
+    if(!p)warn(S.circuit.parts.length>=E.LIMITS.parts?'부품은 60개까지 놓을 수 있어요.':t==='SW'?'스위치는 8개까지 놓을 수 있어요.':'램프는 6개까지 놓을 수 있어요.');
+    else{$('explain').innerHTML=SAY[t]}
+  }));
+  // 예제
+  $('examples').innerHTML=EXAMPLES.map(e=>`<button type="button" data-ex="${e.id}">${esc(e.title)}<\/button>`).join('');
+  function loadExample(id,opt={}){
+    const ex=EXAMPLES.find(e=>e.id===id);if(!ex)return false;
+    S.prev={};commit(E.validate(ex.circuit),opt);fitZoom();$('explain').innerHTML=esc(ex.note);return true;
+  }
+  // 불러온 회로가 회로판보다 크면 다 보이도록 확대 비율을 줄인다(키우지는 않음)
+  function fitZoom(){
+    const svg=$('board'),ps=S.circuit.parts;if(!ps.length||!svg.clientWidth)return;
+    const w=Math.max(...ps.map(p=>p.x+board.partSize(p.type)[0]+40)),h=Math.max(...ps.map(p=>p.y+board.partSize(p.type)[1]+40));
+    const z=Math.min(svg.clientWidth/w,svg.clientHeight/h);
+    if(z<S.zoom)setZoom(Math.max(0.6,Math.floor(z*5)/5));
+  }
+  $('examples').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){const had=S.circuit.parts.length;loadExample(b.dataset.ex);if(had)warn('예제를 불러왔어요. 지금까지의 회로는 ↶ 되돌리기로 다시 볼 수 있어요.')}});
+  // 모양·확대·크게 보기
+  $('skins').innerHTML=St.SKINS.map(s=>`<button type="button" data-skin="${s}" aria-pressed="false">${SKIN_LABEL[s]}<\/button>`).join('');
+  function setSkin(s){S.skin=s;board.setSkin(s);document.querySelectorAll('#skins button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===s)));persist()}
+  $('skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)setSkin(b.dataset.skin)});
+  function setZoom(z){S.zoom=Math.min(2.4,Math.max(0.6,Math.round(z*10)/10));$('zv').textContent=Math.round(S.zoom*100)+'%';board.setZoom(S.zoom);persist()}
+  $('zin').onclick=()=>setZoom(S.zoom+0.2);$('zout').onclick=()=>setZoom(S.zoom-0.2);
+  function full(onOff){$('app').classList.toggle('full',onOff);$('fullBtn').textContent=onOff?'↩ 작게 보기 (Esc)':'⛶ 크게 보기';board.render()}
+  $('fullBtn').onclick=()=>full(!$('app').classList.contains('full'));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('app').classList.contains('full'))full(false)});
+  // 화면 모드·메뉴
+  const themeLabel=()=>{$('theme-toggle').textContent=document.documentElement.dataset.theme==='dark'?'라이트모드':'다크모드'};
+  $('theme-toggle').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('our-ai-theme',n);localStorage.setItem('algorithm-lab-theme',n)}catch{}themeLabel();board.render()};
+  themeLabel();
+  $('c-menu-toggle').onclick=()=>{const m=$('circuit-menu'),o=!m.classList.contains('open');m.classList.toggle('open',o);$('c-menu-toggle').setAttribute('aria-expanded',String(o))};
+  document.querySelectorAll('.new-badge[data-until]').forEach(b=>{if(new Date()>=new Date(b.dataset.until+'T00:00:00+09:00'))b.hidden=true});
+
+  // 되돌리기·다시 하기·지우기
+  function undo(){if(!S.undo.length)return;S.redo.push(S.circuit);S.circuit=S.undo.pop();persist();refresh()}
+  function redo(){if(!S.redo.length)return;S.undo.push(S.circuit);S.circuit=S.redo.pop();persist();refresh()}
+  $('undo').onclick=undo;$('redo').onclick=redo;
+  $('del').onclick=()=>{if(!board.deleteSelected())warn('지울 부품을 먼저 눌러 고르세요.')};
+  $('clear-btn').onclick=()=>{commit({parts:[],wires:[]});warn('모두 지웠어요. ↶ 되돌리기로 되살릴 수 있어요.')};
+  addEventListener('keydown',e=>{
+    if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+    const k=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&k==='z'&&!e.shiftKey){e.preventDefault();undo()}
+    else if((e.ctrlKey||e.metaKey)&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();redo()}
+    else if((e.key==='Delete'||e.key==='Backspace')&&board.selected()){e.preventDefault();board.deleteSelected()}
+  });
+
+  // 내 회로(이름 붙여 저장 30개)·주소 공유·그림 저장
+  const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  function renderMine(){
+    const list=St.liveEntries(S.saved);
+    $('mine').innerHTML=`<div class="row"><input id="save-name" maxlength="40" placeholder="회로 이름" aria-label="저장할 회로 이름"><\/div>
+      <button id="save-btn" type="button" class="wide">💾 지금 회로 저장<\/button>
+      <p class="hint">${list.length}/${St.MAX_SAVED}개 · 이 브라우저에 저장됩니다.<\/p>`+
+      list.map(e=>`<div class="row" data-id="${esc(e.id)}"><button type="button" class="load" title="${esc(e.name)} 불러오기">${esc(e.name)}<\/button><button type="button" class="rename" aria-label="${esc(e.name)} 이름 바꾸기">✏<\/button><button type="button" class="remove" aria-label="${esc(e.name)} 지우기">✕<\/button><\/div>`).join('')+
+      `<div class="acts"><button id="share-btn" type="button">🔗 주소로 공유<\/button><button id="png-btn" type="button">🖼 그림 저장<\/button>
+      <div class="share-box" id="share-box" hidden><label for="share-url">공유 주소<\/label><input id="share-url" readonly><\/div><\/div>`;
+  }
+  $('mine').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const row=b.closest('.row[data-id]'),id=row&&row.dataset.id,now=Date.now();
+    if(b.id==='save-btn'){
+      if(St.liveEntries(S.saved).length>=St.MAX_SAVED){warn('저장은 30개까지예요. 안 쓰는 회로를 지운 뒤 저장해 주세요.');return}
+      const before=S.saved;S.saved=St.prune(St.addEntry(S.saved,$('save-name').value,S.circuit,now,makeId),now);
+      if(!persist()){S.saved=before;warn('이 브라우저에서는 저장할 수 없어요(저장 공간이 막혀 있거나 가득 찼어요). 🔗 주소로 공유로 회로를 보관해 보세요.');return}
+      renderMine();warn('저장했어요.');
+    }else if(b.classList.contains('load')){const en=S.saved.find(x=>x.id===id);if(en){S.prev={};commit(en.circuit);fitZoom();warn('「'+en.name+'」을(를) 불러왔어요.')}}
+    else if(b.classList.contains('rename')){
+      const en=S.saved.find(x=>x.id===id);const inp=document.createElement('input');inp.className='rename-input';inp.value=en.name;inp.maxLength=40;inp.setAttribute('aria-label','새 이름');
+      row.querySelector('.load').replaceWith(inp);inp.focus();inp.select();let done=false;
+      const finish=keep=>{if(done)return;done=true;if(keep){S.saved=St.renameEntry(S.saved,id,inp.value,Date.now());persist()}renderMine()};
+      inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')finish(true);if(ev.key==='Escape')finish(false)});inp.addEventListener('blur',()=>finish(true));
+    }else if(b.classList.contains('remove')){S.saved=St.prune(St.deleteEntry(S.saved,id,now),now);persist();renderMine()}
+    else if(b.id==='share-btn')share();
+    else if(b.id==='png-btn')savePng();
+  });
+  function share(){
+    const code=E.encodeShare(S.circuit);if(!code){warn('이 회로는 주소로 공유할 수 없어요.');return}
+    const link=location.href.split('#')[0]+'#c='+code;
+    if(code.length>E.LIMITS.shareBytes*4/3){warn('회로가 너무 커서 주소로 공유할 수 없어요.');return}
+    $('share-box').hidden=false;$('share-url').value=link;$('share-url').select();
+    const done=()=>warn('공유 주소를 복사했어요. 받은 사람이 열면 이 회로가 그대로 보여요.');
+    try{navigator.clipboard.writeText(link).then(done,()=>warn('아래 공유 주소를 복사해 보내 주세요.'))}catch{warn('아래 공유 주소를 복사해 보내 주세요.')}
+  }
+  // 화면에 보이는 그대로(계산된 색 포함) PNG로 저장
+  function savePng(){
+    const src=$('board'),w=src.clientWidth,h=src.clientHeight,clone=src.cloneNode(true);
+    const a=[src,...src.querySelectorAll('*')],b=[clone,...clone.querySelectorAll('*')];
+    const props=['fill','stroke','stroke-width','stroke-dasharray','opacity','font-size','font-weight','font-family','filter'];
+    a.forEach((el,i)=>{if(i===0)return;const cs=getComputedStyle(el);b[i].setAttribute('style',props.map(p=>p+':'+cs.getPropertyValue(p)).join(';'))});
+    clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width',w);clone.setAttribute('height',h);
+    const bg=document.createElementNS('http://www.w3.org/2000/svg','rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill',getComputedStyle(src).backgroundColor);clone.insertBefore(bg,clone.firstChild);
+    const img=new Image();
+    img.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);g.drawImage(img,0,0);
+      c.toBlob(blob=>{const d=new Date(),a2=document.createElement('a');a2.href=URL.createObjectURL(blob);
+        a2.download=`circuit-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.png`;document.body.appendChild(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(a2.href),5000)},'image/png')};
+    img.onerror=()=>warn('그림을 만들지 못했어요.');
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(clone));
+  }
+
+  // 오른쪽 칸 탭
+  function tab(which){
+    for(const [t,p] of [['tab-tt','tt'],['tab-nn','nn']]){const on=p===which;$(t).setAttribute('aria-selected',String(on));$(p).hidden=!on}
+  }
+  $('tab-tt').onclick=()=>tab('tt');$('tab-nn').onclick=()=>tab('nn');
+  // 뉴런과 비교: 무게 둘·기준값 하나인 뉴런 하나
+  $('nn').classList.add('nn');
+  $('nn').innerHTML=`<p class="hint">뉴런 하나 = 입력에 무게를 곱해 더하고, 기준값 이상이면 1. 막대를 움직여 AND·OR를 만들어 보세요. XOR(0110)는 어떤 값으로도 안 됩니다.<\/p>
+    <label for="w1">무게 A <input id="w1" type="range" min="-2" max="2" step="0.5" value="1"><output id="w1v"><\/output><\/label>
+    <label for="w2">무게 B <input id="w2" type="range" min="-2" max="2" step="0.5" value="1"><output id="w2v"><\/output><\/label>
+    <label for="th">기준값 <input id="th" type="range" min="-2" max="3" step="0.5" value="1.5"><output id="thv"><\/output><\/label>
+    <div id="nntable"><\/div><div class="explain" id="nnsay" aria-live="polite"><\/div>
+    <div class="go"><button type="button" class="to-xor">예제 ③ XOR 회로 보기<\/button><a class="to-lab" href="lab.html#algorithm=perceptron&view=learn">실험실 퍼셉트론 →<\/a><\/div>`;
+  function nn(){
+    const w1=+$('w1').value,w2=+$('w2').value,th=+$('th').value;$('w1v').textContent=w1;$('w2v').textContent=w2;$('thv').textContent=th;
+    const rows=[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>[a,b,a*w1+b*w2>=th?1:0]),out=rows.map(r=>r[2]).join('');
+    const name={'0001':'AND','0111':'OR','1110':'NAND','1000':'NOR','0110':'XOR','1001':'XNOR'}[out];
+    $('nntable').innerHTML='<table><tr><th>A<\/th><th>B<\/th><th>A×'+w1+' + B×'+w2+'<\/th><th>뉴런<\/th><\/tr>'+rows.map(([a,b,o])=>'<tr><td>'+a+'<\/td><td>'+b+'<\/td><td>'+(a*w1+b*w2)+'<\/td><td class="'+(o?'one':'')+'">'+o+'<\/td><\/tr>').join('')+'<\/table>';
+    $('nnsay').innerHTML=name?'지금 뉴런은 <b>'+name+'<\/b> 게이트처럼 움직입니다! XOR(0110)도 만들 수 있을까요? — 어떤 값으로도 안 됩니다. 그래서 뉴런을 <b>여러 층<\/b>으로 쌓습니다(예제 ③ XOR가 NAND를 두 층 이상 쓰는 것과 같은 이유).'
+      :'지금 출력 '+out+'은(는) 이름 있는 게이트가 아닙니다. 무게와 기준값을 바꿔 AND(0001)나 OR(0111)를 만들어 보세요.';
+  }
+  ['w1','w2','th'].forEach(id=>$(id).addEventListener('input',nn));nn();
+  $('nn').querySelector('.to-xor').onclick=()=>{loadExample('xor');tab('tt')};
+
+  window.CircuitUI={S,board,commit,loadExample,setSkin,setZoom,refresh,warn,persist};
+  // 처음 그리기: 저장된 지금 판 → 없으면 예제 ①. 주소의 #ex= / #c= 가 있으면 그 회로.
+  setSkin(S.skin);setZoom(S.zoom);renderMine();
+  if(S.circuit)refresh();else loadExample('and',{undo:false});
+  const h=location.hash;
+  if(h.startsWith('#ex=')){if(!loadExample(decodeURIComponent(h.slice(4))))warn('주소의 예제를 찾지 못했어요.')}
+  else if(h.startsWith('#c=')){
+    const c=E.decodeShare(h.slice(3));
+    if(c){S.prev={};commit(c);fitZoom();warn('공유받은 회로를 열었어요. 지금까지의 회로는 ↶ 되돌리기로 다시 볼 수 있어요.')}
+    else warn('주소의 회로를 읽지 못했어요. 주소가 잘렸는지 확인해 주세요.');
+  }
+  if(h.startsWith('#ex=')||h.startsWith('#c='))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+})();
+</script>
+<style>.account-btn{white-space:nowrap}
+.account-btn[data-state="synced"]{border-color:var(--oa-primary)}
+.account-btn[data-state="error"],.account-btn[data-state="needs-profile"],.account-btn[data-state="reload-needed"]{border-style:dashed}
+.head-row>.account-btn:last-child{margin-left:auto}
+.account-dialog{max-width:min(520px,calc(100vw - 32px));border:1px solid var(--oa-line);border-radius:16px;background:var(--oa-bg);color:var(--oa-ink);padding:24px;font-family:var(--oa-font);font-size:15px;line-height:1.65}
+.account-dialog::backdrop{background:rgb(0 0 0 / .45)}
+.account-dialog h2{margin-top:0;font-size:22px}
+.account-dialog small{color:var(--oa-soft);font-size:13px}
+.account-dialog .field{display:block;margin:10px 0;font-weight:650}
+.account-dialog .field input{display:block;width:100%;margin-top:4px;box-sizing:border-box;background:var(--oa-panel);color:var(--oa-ink);border:1px solid var(--oa-line);border-radius:8px;padding:9px 10px;font:inherit;font-weight:400}
+.account-dialog button{background:var(--oa-panel);color:var(--oa-ink);border:1px solid var(--oa-line);border-radius:9px;padding:9px 15px;font:inherit;font-weight:650;cursor:pointer}
+.account-dialog button:hover{border-color:var(--oa-primary)}
+.account-dialog button.primary{background:var(--oa-primary);color:var(--oa-bg);border-color:var(--oa-primary)}
+.account-dialog button:focus-visible,.account-dialog input:focus-visible,.account-dialog summary:focus-visible{outline:3px solid var(--oa-focus);outline-offset:3px}
+.account-dialog summary{cursor:pointer;color:var(--oa-primary);font-weight:650}
+.account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acc-agree{display:flex;gap:8px;align-items:center;margin:12px 0}
+.acc-out{border:1px solid var(--oa-line);border-radius:10px;margin:12px 0}
+.acc-out label{display:block}
+.acc-leave{margin-top:18px}
+.account-dialog [role="status"]:empty{margin:0}
+.account-dialog .danger{border-color:var(--oa-rose);color:var(--oa-rose)}
+@media(max-width:760px){.account-btn{max-width:42vw;overflow:hidden;text-overflow:ellipsis}.account-btn:focus-visible{outline-offset:-3px}}
+</style><script src="assets/supabase-2.45.4.js" defer></script><script>const OURAI_SYNC_CONFIG={"url": "https://zkbniryzkiuaagaronrk.supabase.co", "key": "sb_publishable_e_A9p4ecJtEPaaQR0q_YTw_wHxNsjhs"};</script><script defer>// 서버 동기화의 순수 부분: 저장소별 합치기와 "올릴지·받을지·합칠지" 판단. 브라우저 API를 쓰지 않는다.
+// 합친 값은 각 화면의 기존 로더가 다시 검증하므로 여기서는 모양만 맞춘다.
+const SYNC_STORES=[{store:'learning',key:'our-ai-learning-v1'},{store:'lab-learning',key:'algorithm-lab-learning-v1'},{store:'lab-study',key:'algorithm-lab-study-v1'},{store:'circuit',key:'our-ai-circuit-v1'}];
+const syncObj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const syncArr=v=>Array.isArray(v)?v:[];
+const unionList=(a,b)=>[...new Set([...syncArr(a),...syncArr(b)])];
+// Server values win; local fills keys the server lacks or left blank.
+const fillMap=(server,local)=>{const out={...syncObj(server)};for(const [k,v] of Object.entries(syncObj(local)))if(out[k]===undefined||out[k]===null||out[k]==='')out[k]=v;return out;};
+const SYNC_MERGERS={
+  learning(l,s){
+    const out={...l,...s};
+    out.completed=unionList(s.completed,l.completed);out.known=unionList(s.known,l.known);
+    out.plan=syncArr(s.plan).length?s.plan:syncArr(l.plan);
+    out.notes=fillMap(s.notes,l.notes);out.answers=fillMap(s.answers,l.answers);out.prompt=fillMap(s.prompt,l.prompt);
+    out.scenario=fillMap(s.scenario,l.scenario);out.evidence=fillMap(s.evidence,l.evidence);
+    out.phase={...syncObj(l.phase)};for(const [k,v] of Object.entries(syncObj(s.phase)))if(!(out.phase[k]>=v))out.phase[k]=v;
+    out.checks={...syncObj(s.checks)};for(const [k,v] of Object.entries(syncObj(l.checks)))if(!out.checks[k]||(v?.attempts||0)>(out.checks[k].attempts||0))out.checks[k]=v;
+    out.diagnosed=s.diagnosed===true||l.diagnosed===true;
+    // 알고리즘 만들기: 푼 것은 어느 쪽이든 푼 것, 시도·힌트는 큰 값
+    out.build={};for(const [k,v] of [...Object.entries(syncObj(l.build)),...Object.entries(syncObj(s.build))]){const o=out.build[k]||{solved:false,attempts:0,hints:0},r=syncObj(v);out.build[k]={solved:o.solved||r.solved===true,attempts:Math.max(o.attempts,Number(r.attempts)||0),hints:Math.max(o.hints,Number(r.hints)||0)};}
+    out.guideGoal=s.guideGoal||l.guideGoal;out.last=s.last||l.last||null;
+    return out;
+  },
+  'lab-learning'(l,s){return {...l,...s,stars:unionList(s.stars,l.stars),completed:unionList(s.completed,l.completed),notes:fillMap(s.notes,l.notes),predictions:fillMap(s.predictions,l.predictions)};},
+  'lab-study'(l,s){
+    // Records without uid are dropped on purpose: mirrors cleanStudy in study-ui.js.
+    const byUid=new Map();for(const r of [...syncArr(s.records),...syncArr(l.records)])if(r&&r.uid&&!byUid.has(r.uid))byUid.set(r.uid,r);
+    const records=[...byUid.values()].sort((a,b)=>String(b.stamp||'').localeCompare(String(a.stamp||''))).slice(0,100);
+    return {...l,...s,recent:unionList(s.recent,l.recent).slice(0,30),reviews:fillMap(s.reviews,l.reviews),records};
+  },
+  // 논리 회로 놀이터: 저장 회로는 id별로 더 나중에 고친 쪽(지움 표시 포함, 같은 시각이면 서버). 지금 판·모양·확대는 서버 우선.
+  // 30개·30일 정리는 놀이터의 CircuitStore가 다음 저장 때 한다.
+  circuit(l,s){
+    const byId=new Map();
+    for(const e of [...syncArr(s.saved),...syncArr(l.saved)]){
+      if(!e||typeof e.id!=='string')continue;const old=byId.get(e.id);
+      if(!old||(Number(e.updatedAt)||0)>(Number(old.updatedAt)||0))byId.set(e.id,e);
+    }
+    return {...l,...s,saved:[...byId.values()]};
+  }
+};
+const needStore=store=>{if(!Object.hasOwn(SYNC_MERGERS,store))throw new Error('unknown sync store: '+store);};
+function mergeStore(store,local,server){
+  needStore(store);
+  if(!server)return local??null;if(!local)return server;
+  return SYNC_MERGERS[store](syncObj(local),syncObj(server));
+}
+// syncedAt = the server updated_at this device last matched; it tells "server moved" apart from "server unchanged".
+function decideSync({store,local,dirty,syncedAt,server}){
+  needStore(store);
+  if(!server||server.data==null)return local?{action:'upload'}:{action:'none'};
+  if(!local)return {action:'download',data:server.data};
+  const merged=()=>({action:'merge',data:mergeStore(store,local,server.data)});
+  if(!syncedAt)return merged();
+  const serverMoved=server.updated_at!==syncedAt;
+  if(serverMoved&&dirty)return merged();
+  if(serverMoved)return {action:'download',data:server.data};
+  return dirty?{action:'upload'}:{action:'none'};
+}
+
+// 로그인·동기화 브라우저 연결부. 판단은 merge.js의 순수 함수가 하고, 여기서는 서버·저장소·화면 갱신만 한다.
+const OurAISync=(()=>{
+  const META_KEY='our-ai-sync-meta',RELOAD_FLAG='our-ai-sync-reloaded',LAST_USER_KEY='our-ai-sync-last-user',listeners=new Set();
+  const api={client:null,user:null,profile:null,status:'off',onChange:fn=>{listeners.add(fn);fn(api);}};
+  const set=status=>{if(reloadNeeded&&(status==='synced'||status==='syncing'))status='reload-needed';api.status=status;listeners.forEach(fn=>{try{fn(api);}catch{}});dispatchEvent(new Event('our-ai-account'));};
+  const readJSON=key=>{try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}};
+  const meta=()=>{const m=readJSON(META_KEY);return m&&m.userId===api.user?.id?m:{userId:api.user?.id,stores:{}};};
+  const writeMeta=m=>{try{localStorage.setItem(META_KEY,JSON.stringify(m));}catch{}};
+  const storeOf=key=>SYNC_STORES.find(s=>s.key===key);
+  let timer=null,pending=new Set(),pulled=false,reloadNeeded=false,running=false,rerun=false,pullRetries=0;
+  // Which stores the CURRENT page reads at load time (the page keeps them in memory, so a download needs a reload).
+  const pageKeys=()=>{
+    try{
+      if(document.getElementById('main-content')&&document.querySelector('#site-menu'))return ['our-ai-learning-v1'];
+      if(document.querySelector('.lab-head'))return ['algorithm-lab-learning-v1','algorithm-lab-study-v1'];
+      if(document.getElementById('circuit-main'))return ['our-ai-circuit-v1'];
+    }catch{}
+    return [];
+  };
+  const flagGet=()=>{try{return sessionStorage.getItem(RELOAD_FLAG)==='1';}catch{return false;}};
+  const flagSet=()=>{try{sessionStorage.setItem(RELOAD_FLAG,'1');return true;}catch{return false;}};
+  const flagClear=()=>{try{sessionStorage.removeItem(RELOAD_FLAG);}catch{}};
+  // The flag only says "this page load was caused by our own reload". Read it once per load and consume it, so a manual reload is allowed to sync again.
+  let reloadedThisLoad=flagGet();flagClear();
+  // 'conflict' = the server row changed since this device last synced; the caller must pull and merge first.
+  async function upload(store){
+    const s=SYNC_STORES.find(x=>x.store===store),raw=localStorage.getItem(s.key);if(!raw)return 'ok';
+    let data;try{data=JSON.parse(raw);}catch{return 'ok';}if(!data)return 'ok';
+    const st=meta().stores[store]||{};let row;
+    if(st.syncedAt){
+      const {data:rows,error}=await api.client.from('ourai_progress').update({data}).eq('user_id',api.user.id).eq('store',store).eq('updated_at',st.syncedAt).select('updated_at');
+      if(error)throw error;
+      if(!rows||!rows.length)return 'conflict';
+      row=rows[0];
+    }else{
+      const {data:r,error}=await api.client.from('ourai_progress').insert({user_id:api.user.id,store,data}).select('updated_at').single();
+      if(error){if(error.code==='23505')return 'conflict';throw error;}
+      row=r;
+    }
+    // A save that happened while the request was in flight stays dirty and is sent again.
+    const same=localStorage.getItem(s.key)===raw,m=meta();
+    m.stores[store]={syncedAt:row.updated_at,dirty:!same};writeMeta(m);
+    if(!same)pending.add(store);
+    return 'ok';
+  }
+  async function flushOnce(){
+    if(!api.user||reloadNeeded)return;
+    if(!api.profile||!pulled){
+      if(!api.profile&&api.status==='needs-profile')return;
+      await (api.profile?pull():loadProfile());return;
+    }
+    const stores=[...pending];pending.clear();if(!stores.length)return;
+    set('syncing');
+    let i=0;
+    try{
+      for(;i<stores.length;i++){
+        if(await upload(stores[i])==='conflict'){
+          stores.slice(i).forEach(s=>pending.add(s));
+          if(pullRetries++>=1){set('error');return;}
+          await pull();return;
+        }
+      }
+      set('synced');
+    }catch{stores.slice(i).forEach(s=>pending.add(s));set('error');}
+  }
+  async function flush(){
+    timer=null;
+    if(running){rerun=true;return;}
+    running=true;pullRetries=0;
+    try{do{rerun=false;await flushOnce();}while(rerun);}finally{running=false;}
+  }
+  addEventListener('our-ai-saved',e=>{
+    const s=storeOf(e.detail);if(!s)return;
+    const m=meta();m.stores[s.store]={...(m.stores[s.store]||{}),dirty:true};writeMeta(m);
+    if(!api.user)return;pending.add(s.store);clearTimeout(timer);timer=setTimeout(flush,2000);
+  });
+  addEventListener('online',()=>{if(api.user)flush();});
+  async function pull(){
+    set('syncing');
+    const {data:rows,error}=await api.client.from('ourai_progress').select('store,data,updated_at');
+    if(error||!rows){set('error');return;}
+    const m=meta(),changed=[];let blocked=false;
+    try{
+      for(const s of SYNC_STORES){
+        const server=rows.find(r=>r.store===s.store)||null,local=readJSON(s.key),st=m.stores[s.store]||{};
+        const d=decideSync({store:s.store,local,dirty:st.dirty===true,syncedAt:st.syncedAt||null,server});
+        // Server row gone (e.g. account left on another device): forget syncedAt so the next upload inserts instead of updating nothing.
+        if((!server||server.data==null)&&m.stores[s.store])delete m.stores[s.store].syncedAt;
+        if(d.action==='download'||d.action==='merge'){
+          // Reload already used in this tab: the page's memory is stale, so leave this store untouched; the next load decides (and merges).
+          if(pageKeys().includes(s.key)&&reloadedThisLoad){blocked=true;continue;}
+          localStorage.setItem(s.key,JSON.stringify(d.data));changed.push(s.key);
+          m.stores[s.store]={syncedAt:server.updated_at,dirty:d.action==='merge'};
+        }
+        if(d.action==='upload'||d.action==='merge')pending.add(s.store);
+      }
+    }catch{set('error');return;}
+    m.userId=api.user.id;writeMeta(m);
+    pulled=true;try{localStorage.setItem(LAST_USER_KEY,api.user.id);}catch{}
+    // The page holds its stores in memory: reload before any upload so stale memory cannot overwrite what was just downloaded.
+    if(blocked){reloadNeeded=true;set('reload-needed');return;}
+    if(changed.some(k=>pageKeys().includes(k))){
+      if(flagSet()){reloadedThisLoad=true;location.reload();return;}
+      reloadNeeded=true;set('reload-needed');return;
+    }
+    if(pending.size)await flush();else set('synced');
+  }
+  async function loadProfile(){
+    const {data,error}=await api.client.from('ourai_profiles').select('student_no,name').maybeSingle();
+    if(error){set('error');return;}
+    api.profile=data;if(!data){set('needs-profile');return;}
+    try{let old={};try{old=JSON.parse(localStorage.getItem('our-ai-student')||'{}')||{};}catch{}
+      const sid=data.student_no||(typeof old.studentId==='string'?old.studentId:'');
+      localStorage.setItem('our-ai-student',JSON.stringify(sid?{name:data.name,studentId:sid}:{name:data.name}));}catch{}
+    await pull();
+  }
+  api.saveProfile=async({name})=>{
+    const {error}=await api.client.from('ourai_profiles').upsert({user_id:api.user.id,name});
+    if(error)throw error;await loadProfile();
+  };
+  api.signIn=()=>api.client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  api.signOut=async clearLocal=>{
+    await api.client.auth.signOut();
+    try{localStorage.removeItem(META_KEY);if(clearLocal){for(const s of SYNC_STORES)localStorage.removeItem(s.key);localStorage.removeItem('our-ai-student');localStorage.removeItem(LAST_USER_KEY);}}catch{}
+    location.reload();
+  };
+  api.leave=async()=>{
+    const {error}=await api.client.rpc('ourai_leave');if(error)throw error;
+    await api.signOut(false);
+  };
+  // Another account signed in on this device: drop the previous account's local copies so they never mix.
+  function switchUser(id){
+    let last=null;try{last=localStorage.getItem(LAST_USER_KEY);}catch{}
+    if(!last||last===id)return false;
+    try{for(const s of SYNC_STORES)localStorage.removeItem(s.key);localStorage.removeItem('our-ai-student');localStorage.removeItem(META_KEY);localStorage.setItem(LAST_USER_KEY,id);}catch{}
+    if(pageKeys().length){location.reload();return true;}
+    return false;
+  }
+  function start(){
+    if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
+    if(typeof OURAI_SYNC_CONFIG==='undefined'||!window.supabase?.createClient)return;
+    api.client=window.supabase.createClient(OURAI_SYNC_CONFIG.url,OURAI_SYNC_CONFIG.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+    set('signed-out');
+    let current=null;
+    api.client.auth.onAuthStateChange((event,session)=>{
+      const id=session?.user?.id||null;if(id===current)return;current=id;
+      api.user=session?.user||null;api.profile=null;pulled=false;pending.clear();clearTimeout(timer);timer=null;
+      if(!api.user){set('signed-out');return;}
+      if(switchUser(api.user.id))return;
+      setTimeout(loadProfile,0); // supabase-js: do not await client calls inside this callback
+    });
+  }
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
+  return api;
+})();
+
+// 계정 화면(머리글 버튼·로그인/동의/계정 창). 위 엔진의 OurAISync만 쓰고 새 전역을 만들지 않는다.
+(()=>{
+  const SYNC_REGION_TEXT='Supabase 서울 지역 서버';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function mount(){
+    const host=document.getElementById('theme-toggle')||document.querySelector('.headerbtns')?.firstElementChild||document.querySelector('.head-row');
+    if(!host||document.getElementById('account-btn'))return;
+    const btn=document.createElement('button');btn.id='account-btn';btn.type='button';btn.className='account-btn'+(host.id==='theme-toggle'?' theme-btn':'');btn.hidden=true;
+    btn.setAttribute('aria-haspopup','dialog');
+    host.classList.contains('head-row')?host.append(btn):host.before(btn);
+    const dlg=document.createElement('dialog');dlg.id='account-dialog';dlg.className='account-dialog';dlg.setAttribute('aria-labelledby','account-title');document.body.append(dlg);
+    const LABEL={'signed-out':'로그인','syncing':'동기화 중…','synced':'동기화됨 ✓','error':'동기화 대기 중','needs-profile':'이름 입력 필요','reload-needed':'새로고침 필요'};
+    let autoOpened=false;
+    OurAISync.onChange(s=>{
+      btn.hidden=s.status==='off';
+      const label=s.status==='signed-out'?'로그인':`${s.profile?.name||'내 계정'} · ${LABEL[s.status]||''}`;
+      btn.textContent=label;btn.title=label;btn.setAttribute('aria-label',label);
+      btn.dataset.state=s.status;
+      if(s.status==='needs-profile'){if(!dlg.open&&!autoOpened){autoOpened=true;openDialog();}}
+      else if(dlg.open&&dlg.dataset.view===viewOf(s)){const box=dlg.querySelector('#acc-status');if(box){box.innerHTML=statusHTML(s);const r=document.getElementById('acc-reload');if(r)r.onclick=()=>location.reload();}}
+      else if(dlg.open&&dlg.dataset.view!==viewOf(s)&&viewOf(s)!=='profile')openDialog();
+    });
+    btn.onclick=openDialog;
+    const statusHTML=s=>`<p>상태: <b>${esc(LABEL[s.status])}<\/b>${s.status==='error'?' — 인터넷이 연결되면 자동으로 다시 올립니다.':''}<\/p>${s.status==='reload-needed'?'<p id="acc-msg" role="status">다른 기기의 기록을 받았어요. 화면을 새로고침하면 최신 기록으로 이어집니다.<\/p><div class="account-actions"><button type="button" class="primary" id="acc-reload">새로고침<\/button><\/div>':''}`;
+    const viewOf=s=>s.status==='signed-out'?'out':s.status==='needs-profile'?'profile':'account';
+    function openDialog(){
+      const s=OurAISync;
+      const um=s.user?.user_metadata,prefill=String(um?.full_name||um?.name||'').trim().slice(0,40);
+      if(s.status==='signed-out')dlg.innerHTML=`<h2 id="account-title">로그인<\/h2><p>로그인하면 학습 기록이 서버에 저장되어 집·학교·휴대폰 어디서든 이어서 할 수 있어요. 로그인하지 않아도 지금처럼 이 브라우저에 저장됩니다.<\/p><div class="account-actions"><button type="button" class="primary" id="acc-google">Google 계정으로 계속<\/button><button type="button" id="acc-close">닫기<\/button><\/div>`;
+      else if(s.status==='needs-profile')dlg.innerHTML=`<h2 id="account-title">처음 오셨네요<\/h2><form id="acc-form"><p><b>저장되는 정보<\/b>: 구글 이메일, 이름, 이 사이트의 학습 기록(수업 완료·문제 답·메모·실험 기록).<\/p><p><b>보관 위치<\/b>: ${esc(SYNC_REGION_TEXT)}. <b>목적<\/b>: 기기 간 학습 이어하기와 학습 지원(사이트 운영자만 열람).<\/p><p>계정 화면의 <b>탈퇴<\/b>로 언제든 서버 기록을 모두 지울 수 있습니다.<\/p><label class="field">이름<input id="acc-name" required maxlength="40" autocomplete="name" value="${esc(prefill)}"><\/label><label class="acc-agree"><input type="checkbox" id="acc-ok" required> 위 내용을 읽고 동의합니다<\/label><p id="acc-msg" role="status"><\/p><div class="account-actions"><button class="primary" type="submit">시작하기<\/button><button type="button" id="acc-cancel">동의하지 않고 로그아웃<\/button><\/div><\/form>`;
+      else dlg.innerHTML=`<h2 id="account-title">내 계정<\/h2><p>${esc(s.profile?.name)}<br><small>${esc(s.user?.email)}<\/small><\/p><div id="acc-status">${statusHTML(s)}<\/div><fieldset class="acc-out"><legend>로그아웃할 때 이 기기의 기록<\/legend><label><input type="radio" name="acc-clear" value="1" checked> 지우기 (공용 컴퓨터라면 꼭 선택, 서버에는 남아요)<\/label><label><input type="radio" name="acc-clear" value="0"> 남겨 두기<\/label><\/fieldset><div class="account-actions"><button type="button" class="primary" id="acc-out">로그아웃<\/button><button type="button" id="acc-close">닫기<\/button><\/div><details class="acc-leave"><summary>탈퇴<\/summary><p>서버에 저장된 이름·학습 기록을 모두 지웁니다. 되돌릴 수 없어요. 이 기기의 기록은 남습니다.<\/p><button type="button" id="acc-leave" class="danger">서버 기록 지우고 탈퇴<\/button><p id="acc-leave-msg" role="status"><\/p><\/details>`;
+      dlg.dataset.view=viewOf(s);
+      const on=(id,fn)=>{const el=document.getElementById(id);if(el)el.onclick=fn;};
+      on('acc-close',()=>dlg.close());
+      on('acc-google',()=>OurAISync.signIn());
+      on('acc-cancel',()=>OurAISync.signOut(false));
+      on('acc-reload',()=>location.reload());
+      on('acc-out',()=>OurAISync.signOut(dlg.querySelector('input[name="acc-clear"]:checked')?.value==='1'));
+      on('acc-leave',async()=>{if(!confirm('정말 탈퇴할까요? 서버 기록이 모두 지워집니다.'))return;try{await OurAISync.leave();}catch{document.getElementById('acc-leave-msg').textContent='탈퇴하지 못했어요. 잠시 뒤 다시 시도해 주세요.';}});
+      const form=document.getElementById('acc-form');
+      if(form)form.onsubmit=async e=>{e.preventDefault();const msg=document.getElementById('acc-msg');msg.textContent='저장 중…';
+        try{await OurAISync.saveProfile({name:document.getElementById('acc-name').value.trim()});dlg.close();}
+        catch{msg.textContent='저장하지 못했어요. 이름을 확인하고 다시 눌러 주세요.';}};
+      if(!dlg.open)dlg.showModal();
+      (dlg.querySelector('#acc-name')||dlg.querySelector('button.primary')||dlg.querySelector('button'))?.focus();
+    }
+  }
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script></body></html>
